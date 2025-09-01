@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض المنتج</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:"Cairo",sans-serif;}
+
+    body {
+      background:#f5f5f5;
+      padding:15px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .product-container {
+      background:#fff;
+      border-radius:20px;
+      padding:20px;
+      max-width:600px;
+      width:100%;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    .main-image {
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      border-radius:16px;
+      cursor:pointer;
+    }
+
+    .thumbnails {
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .thumbnails img {
+      width:80px;
+      height:80px;
+      object-fit:cover;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .thumbnails img:hover {
+      transform:scale(1.05);
+    }
+
+    .product-name {font-size:1.6rem; font-weight:bold; margin:15px 0 10px;}
+    .product-desc {font-size:1rem; color:#555; margin-bottom:15px; line-height:1.6;}
+
+    .price-container {
+      margin:15px 0;
+    }
+
+    .old-price {
+      font-size:1.2rem;
+      text-decoration:line-through;
+      color:#999;
+      margin-left:10px;
+    }
+
+    .new-price {
+      font-size:1.5rem;
+      font-weight:bold;
+      color:#27a9ff;
+    }
+
+    .discount {
+      background:#ff4444;
+      color:#fff;
+      font-size:0.9rem;
+      padding:4px 10px;
+      border-radius:8px;
+      margin-top:5px;
+      display:inline-block;
+    }
+
+    .add-to-cart {
+      background:#ffce12;
+      border:none;
+      padding:14px 20px;
+      border-radius:12px;
+      font-size:1.2rem;
+      font-weight:bold;
+      cursor:pointer;
+      width:100%;
+      margin-top:20px;
+      transition:0.3s;
+    }
+
+    .add-to-cart:hover {
+      background:#f5c400;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.95);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+      flex-direction:column;
+    }
+
+    .lightbox img {
+      max-width:90%;
+      max-height:80%;
+      border-radius:12px;
+      user-select:none;
+    }
+
+    .lightbox.active {
+      display:flex;
+    }
+
+    .close {
+      position:absolute;
+      top:20px; right:25px;
+      font-size:32px;
+      color:#fff;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .dots {
+      margin-top:15px;
+      display:flex;
+      gap:8px;
+    }
+
+    .dots span {
+      width:12px; height:12px;
+      border-radius:50%;
+      background:#bbb;
+      cursor:pointer;
+    }
+
+    .dots span.active {
+      background:#27a9ff;
+    }
+
+    /* 📱 تصميم موبايل */
+    @media (max-width:768px) {
+      body {padding:10px;}
+      .main-image {height:250px;}
+      .product-name {font-size:1.4rem;}
+      .product-desc {font-size:0.95rem;}
+      .new-price {font-size:1.3rem;}
+      .add-to-cart {font-size:1rem; padding:12px;}
+      
+    }
+
+    @media (max-width:480px) {
+      .main-image {height:200px;}
+      .thumbnails img {width:65px; height:65px;}
+      .product-name {font-size:1.2rem;}
+      .product-desc {font-size:0.9rem;}
+      .add-to-cart {font-size:0.95rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+    <!-- الصورة الرئيسية -->
+    <img src="./71OVNSFWVLL._UF1000,1000_QL80_.jpg" alt="صورة المنتج" class="main-image" onclick="openLightbox(0)">
+
+    <!-- صور مصغرة -->
+    <div class="thumbnails">
+      <img src="./71OVNSFWVLL._UF1000,1000_QL80_.jpg" onclick="openLightbox(0)">
+      <img src="./download (1).jpeg" onclick="openLightbox(1)">
+      <img src="./download.jpeg" onclick="openLightbox(2)">
+
+    </div>
+
+    <!-- تفاصيل المنتج -->
+    <h2 class="product-name">نظارة شمسية رجالي</h2>
+    <p class="product-desc">
+      نظارة شمسية أنيقة بخامة عالية الجودة وتصميم عصري. تحمي عينيك وتضيف لمسة مميزة لمظهرك اليومي.
+    </p>
+
+    <!-- السعر مع الخصم -->
+    <div class="price-container">
+      <span class="new-price">350 جنيه</span>
+      <span class="old-price">450 جنيه</span>
+      <div class="discount">خصم 22%</div>
+    </div>
+
+    <!-- زر إضافة للعربة -->
+    <button class="add-to-cart">+ إضافة إلى العربة</button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImage" src="">
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <script>
+    let images = [
+      "./71OVNSFWVLL._UF1000,1000_QL80_.jpg",
+      "./download (1).jpeg",
+      "./download.jpeg",
+     
+    ];
+
+    let index = 0;
+    let lightbox = document.getElementById("lightbox");
+    let lightboxImage = document.getElementById("lightboxImage");
+    let dotsContainer = document.getElementById("dots");
+
+    // إنشاء النقاط
+    for (let i = 0; i < images.length; i++) {
+      let dot = document.createElement("span");
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function openLightbox(i) {
+      index = i;
+      updateLightbox();
+      lightbox.classList.add("active");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+    }
+
+    function goToSlide(i) {
+      index = i;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      lightboxImage.src = images[index];
+      [...dotsContainer.children].forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+    }
+
+    // التنقل بالسحب
+    let startX = 0;
+    lightbox.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    });
+
+    lightbox.addEventListener("touchend", e => {
+      let distance = e.changedTouches[0].clientX - startX;
+      if (distance > 50 && index > 0) {
+        index--; // صورة قبل
+      } else if (distance < -50 && index < images.length - 1) {
+        index++; // صورة بعد
+      }
+      updateLightbox();
+    });
+  </script>
+
+</body>
+</html>

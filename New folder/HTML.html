@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدماتنا</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Rubik", sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #f9f9f9;
+    }
+
+    /* ====== الفيديو (Hero Section) ====== */
+    .hero {
+      position: relative;
+      height: 80vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0; 
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 0;
+    }
+
+    .hero-content {
+      color: #fff;
+      z-index: 1;
+      max-width: 700px;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      background: #ffce12;
+      color: #000;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #000;
+      color: #ffce12;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ====== Playlist Section ====== */
+    .playlist {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .playlist h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .playlist-items {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 250px;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .item img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .item p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== الفيديو ===== -->
+  <section class="hero">
+    <video autoplay muted loop class="hero-video">
+      <source src="../WhatsApp Video 2025-08-24 at 00.51.51_7d01683a.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو
+    </video>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>خدماتنا المميزة</h1>
+      <p>حلول متكاملة تناسبك وتوفرلك راحة أكتر</p>
+      <a href="#playlist" class="btn">شاهد المزيد</a> 
+    </div>
+  </section>
+
+  <!-- ===== البلاي ليست ===== -->
+  <section class="playlist" id="playlist">
+    <h2>قائمة خدماتنا</h2>
+    <div class="playlist-items">
+      <div class="item">
+        <img src="service1.jpg" alt="خدمة 1">
+        <h3>خدمة رقم 1</h3>
+        <p>وصف مختصر عن الخدمة.</p>
+      </div>
+      <div class="item">
+        <img src="service2.jpg" alt="خدمة 2">
+        <h3>خدمة رقم 2</h3>
+        <p>وصف مختصر عن الخدمة.</p>
+      </div>
+      <div class="item">
+        <img src="service3.jpg" alt="خدمة 3">
+        <h3>خدمة رقم 3</h3>
+        <p>وصف مختصر عن الخدمة.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
